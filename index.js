@@ -37,7 +37,24 @@ app.get('/math/rectangle/:width/:height', (req, res) => {
 })
 
 //TODO3
+app.get('/math/power/:base/:exponent', (req, res) => {
+  const base = parseFloat(req.params.base);
+  const exponent = parseFloat(req.params.exponent);
 
+  const { root } = req.query;
+
+  if (isNaN(base) || isNaN(exponent)) {
+    return res.status(400).json({ error: 'Invalid input' });
+  }
+
+  const result = Math.pow(base, exponent);
+
+  if (root === 'true') {
+    return res.json({ result, root: Math.sqrt(result) });
+  }
+
+  return res.json({ result });
+})
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
